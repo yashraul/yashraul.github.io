@@ -1,97 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yash Raul • Cloud Operations & SRE Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Raul — Network &amp; Cloud Support Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F2942;
+    --bg-panel:#123350;
+    --bg-panel-2:#0D2438;
+    --grid-line:rgba(111,227,196,0.07);
+    --border:#2C5578;
+    --border-soft:#1E4160;
+    --text:#EDF3F8;
+    --text-dim:#93AEC4;
+    --teal:#6FE3C4;
+    --amber:#F2B84B;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    background-image:
+      repeating-linear-gradient(0deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 40px);
+  }
+
+  h1,h2,h3,.mono{font-family:'IBM Plex Mono',monospace;}
+
+  a{color:var(--teal);}
+
+  .layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh;}
+
+  /* ---- Sidebar ---- */
+  nav.sidebar{
+    position:sticky;top:0;height:100vh;
+    border-right:1px solid var(--border-soft);
+    background:var(--bg-panel-2);
+    padding:40px 28px;
+    display:flex;flex-direction:column;
+    justify-content:space-between;
+  }
+  .sidebar .id-block .name{font-size:19px;font-weight:600;letter-spacing:0.01em;}
+  .sidebar .id-block .role{color:var(--text-dim);font-size:13px;margin-top:6px;line-height:1.5;}
+  .sidebar .navlinks{margin-top:44px;list-style:none;font-size:13.5px;}
+  .sidebar .navlinks li{margin-bottom:2px;}
+  .sidebar .navlinks a{
+    display:flex;align-items:center;gap:10px;
+    color:var(--text-dim);text-decoration:none;
+    padding:9px 4px;border-left:2px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .sidebar .navlinks a .idx{color:var(--border);font-size:12px;}
+  .sidebar .navlinks a:hover,
+  .sidebar .navlinks a.active{color:var(--teal);border-left-color:var(--teal);padding-left:12px;}
+  .sidebar .navlinks a.active .idx{color:var(--teal);}
+
+  .sidebar .footprint{font-size:12px;color:var(--border);line-height:1.7;}
+
+  /* mobile sidebar → top bar */
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr;}
+    nav.sidebar{
+      position:sticky;height:auto;
+      flex-direction:row;align-items:center;
+      padding:18px 20px;gap:24px;
+      overflow-x:auto;
+    }
+    .sidebar .id-block{flex-shrink:0;}
+    .sidebar .id-block .role{display:none;}
+    .sidebar .navlinks{margin-top:0;display:flex;gap:4px;white-space:nowrap;}
+    .sidebar .navlinks li{margin-bottom:0;}
+    .sidebar .footprint{display:none;}
+  }
+
+  /* ---- Main ---- */
+  main{padding:0 56px 100px;}
+  @media (max-width:600px){ main{padding:0 20px 80px;} }
+
+  section{max-width:760px;padding-top:96px;}
+  section:first-of-type{padding-top:0;}
+
+  .field-label{
+    font-size:12px;color:var(--teal);letter-spacing:0.04em;
+    margin: bottom 50px;display:block;
+  }
+  h2.section-title{font-size:24px;font-weight:600;margin-bottom:28px;}
+
+  p.lead{color:var(--text);font-size:16px;max-width:640px;}
+  p.dim{color:var(--text-dim);}
+
+  /* ---- Hero ---- */
+  .hero{
+    padding-top:64px;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  @media (max-width:880px){ .hero{grid-template-columns:1fr;} }
+  .hero h1{font-size:40px;line-height:1.15;font-weight:600;}
+  .hero .role-line{color:var(--teal);font-size:16px;margin-top:14px;}
+  .hero .location-line{color:var(--text-dim);font-size:14px;margin-top:6px;}
+  .hero .summary{margin-top:300px;color:var(--text-dim);font-size:15px;max-width:480px;}
+  .hero svg{width:100%;height:auto;max-width:440px;}
+
+  .node-label{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--text-dim);}
+  .node-circle{fill:var(--bg-panel);stroke:var(--border);stroke-width:1.5;}
+  .center-circle{fill:var(--teal);}
+  .center-label{fill:var(--bg);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;}
+  .link-line{stroke:var(--border-soft);stroke-width:1;}
+  .packet{fill:var(--teal);}
+
+  @media (prefers-reduced-motion:reduce){
+    .packet-motion{ animation:none !important; }
+  }
+
+  /* ---- schematic panel (corner registration marks) ---- */
+  .schematic-panel{
+    position:relative;background:var(--bg-panel);
+    border:1px solid var(--border-soft);
+    padding:26px 28px;margin-bottom:20px;
+  }
+  .schematic-panel::before,.schematic-panel::after{
+    content:"";position:absolute;width:10px;height:10px;
+    border-color:var(--teal);border-style:solid;opacity:0.55;
+  }
+  .schematic-panel::before{top:-1px;left:-1px;border-width:1.5px 0 0 1.5px;}
+  .schematic-panel::after{bottom:-1px;right:-1px;border-width:0 1.5px 1.5px 0;}
+
+  /* ---- Skills ---- */
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media (max-width:640px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-group h3{font-size:14px;color:var(--teal);font-weight:500;margin-bottom:12px;}
+  .chip{
+    display:inline-block;border:1px solid var(--border);
+    padding:5px 10px;margin:0 6px 6px 0;
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    color:var(--text-dim);border-radius:2px;
+  }
+
+  /* ---- Experience timeline ---- */
+  .timeline{border-left:1px solid var(--border-soft);padding-left:32px;margin-left:6px;}
+  .tl-item{position:relative;padding-bottom:52px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-37px;top:4px;
+    width:9px;height:9px;background:var(--teal);border-radius:50%;
+  }
+  .tl-date{font-size:12.5px;color:var(--teal);margin-bottom:4px;}
+  .tl-role{font-size:17px;font-weight:600;}
+  .tl-org{color:var(--text-dim);font-size:14px;margin-bottom:14px;}
+  .tl-item ul{margin-left:18px;color:var(--text-dim);font-size:14.5px;}
+  .tl-item li{margin-bottom:8px;}
+  .tl-item li::marker{color:var(--teal);}
+
+  /* ---- Projects ---- */
+  .project h3{font-size:16px;margin-bottom:8px;}
+  .project p{color:var(--text-dim);font-size:14.5px;}
+
+  /* ---- Project diagrams ---- */
+  .diagram-wrap{margin-top:22px;padding-top:18px;border-top:1px solid var(--border-soft);}
+  .dg-node-rect{fill:var(--bg-panel-2);stroke:var(--border);stroke-width:1.2;}
+  .dg-node-text{fill:var(--text-dim);font-family:'IBM Plex Mono',monospace;font-size:10.5px;}
+  .dg-node-text.strong{fill:var(--text);font-weight:600;}
+  .dg-line{stroke:var(--teal);stroke-width:1.2;fill:none;marker-end:url(#dg-arrow);opacity:0.85;}
+  .diagram-svg{width:100%;height:auto;display:block;}
+
+  /* ---- Certifications ---- */
+  .cert-row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--border-soft);}
+  .cert-row:last-child{border-bottom:none;}
+  .cert-name{font-size:15px;}
+  .cert-code{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber);}
+
+  /* ---- Education ---- */
+  .edu-row{margin-bottom:18px;}
+  .edu-row:last-child{margin-bottom:0;}
+  .edu-degree{font-size:15px;font-weight:500;}
+  .edu-meta{color:var(--text-dim);font-size:13.5px;margin-top:2px;}
+
+  /* ---- Contact / footer ---- */
+  .contact-table{border-top:1px solid var(--border-soft);}
+  .contact-row{
+    display:flex;gap:24px;padding:14px 0;
+    border-bottom:1px solid var(--border-soft);
+    font-family:'IBM Plex Mono',monospace;font-size:13.5px;
+  }
+  .contact-row .k{color:var(--teal);width:96px;flex-shrink:0;}
+  .contact-row .v{color:var(--text-dim);}
+  .contact-row .v a{color:var(--text);}
+  footer{padding:36px 0 10px;color:var(--border);font-size:12px;}
+</style>
 </head>
-
 <body>
-    <header class="hero">
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="dg-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6FE3C4"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="layout">
+
+  <nav class="sidebar">
+    <div>
         <h1>Yash Raul</h1>
-        <p class="tagline">Cloud Operations • SRE • AWS Solutions Architect</p>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+        <div class="role-line">Network &amp; Cloud Support Engineer</div>
+        <div class="location-line">Dublin, Ireland</div>
+      </div>
+    <ul class="navlinks">
+      <li><a href="#summary" class="navlink"><span class="idx">01</span> Summary</a></li>
+      <li><a href="#skills" class="navlink"><span class="idx">02</span> Skills</a></li>
+      <li><a href="#experience" class="navlink"><span class="idx">03</span> Experience</a></li>
+      <li><a href="#projects" class="navlink"><span class="idx">04</span> Projects</a></li>
+      <li><a href="#certifications" class="navlink"><span class="idx">05</span> Certifications</a></li>
+      <li><a href="#education" class="navlink"><span class="idx">06</span> Education</a></li>
+      <li><a href="#contact" class="navlink"><span class="idx">07</span> Contact</a></li>
+    </ul>
+    <div class="footprint">Dublin, IE<br>Built as a static page</div>
+  </nav>
 
-    <section id="about" class="section">
-        <h2>About Me</h2>
-        <p>
-            Hi, I'm Yash — a Cloud Operations & SRE engineer based in Dublin, Ireland.
-            I specialize in AWS infrastructure, Linux systems, networking, monitoring,
-            and incident response. With 2+ years of hands-on experience resolving
-            500+ enterprise cases, performing RCAs, and building automation to reduce MTTR,
-            I focus on improving reliability, performance, and customer experience.
-        </p>
-        <p>
-            I’m AWS Solutions Architect Associate certified and hold an MSc in Cybersecurity.
-            I enjoy solving complex cloud issues, improving observability, and collaborating
-            with engineering teams to deliver stable, scalable systems.
-        </p>
+  <main>
+
+    
+  
+
+    <section id="summary">
+      <span class="field-label">01 / Summary</span>
+      <h2 class="section-title">What I do</h2>
+      <p class="lead dim">I troubleshoot networking problems across AWS-hosted infrastructure, on-premises Cisco builds, and network/security appliances — Palo Alto firewalls, Nginx, Linux servers. I write Python for AWS Lambda automation and Bash for Linux compliance checks, and I use CloudWatch, Datadog APM, VPC Flow Logs, and Wireshark packet analysis to drive root cause. I've authored runbooks and methods of procedure, mentored junior engineers, served as an escalation point on 24/7 on-call rotations, and delivered executive-ready RCA summaries during major incidents.</p>
     </section>
 
-    <section id="experience" class="section">
-        <h2>Professional Experience</h2>
+    <section id="skills">
+      <span class="field-label">02 / Skills</span>
+      <h2 class="section-title">Technical skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Networking — protocol level</h3>
+          <div>
+            <span class="chip">TCP/IP</span><span class="chip">BGP</span><span class="chip">DNS</span>
+            <span class="chip">SSL/TLS</span><span class="chip">VPC / on-prem routing</span>
+            <span class="chip">VPN</span><span class="chip">ALB / NLB / GWLB</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Network build &amp; appliances</h3>
+          <div>
+            <span class="chip">Cisco infrastructure</span><span class="chip">Palo Alto firewalls</span>
+            <span class="chip">Nginx</span><span class="chip">Linux systems</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Automation &amp; scripting</h3>
+          <div>
+            <span class="chip">Python (AWS Lambda)</span><span class="chip">Bash</span>
+            <span class="chip">PowerShell</span><span class="chip">Terraform</span><span class="chip">CloudFormation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Cloud</h3>
+          <div>
+            <span class="chip">EC2</span><span class="chip">VPC</span><span class="chip">ALB/NLB</span>
+            <span class="chip">CloudWatch</span><span class="chip">CloudTrail</span><span class="chip">EKS</span>
+            <span class="chip">RDS</span><span class="chip">Route 53</span><span class="chip">Lambda</span>
+            <span class="chip">Azure</span><span class="chip">GCP</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Observability &amp; RCA</h3>
+          <div>
+            <span class="chip">CloudWatch Agent</span><span class="chip">Datadog APM</span>
+            <span class="chip">VPC Flow Logs</span><span class="chip">Wireshark</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Process, data &amp; security</h3>
+          <div>
+            <span class="chip">Runbooks / MOPs</span><span class="chip">Incident response</span>
+            <span class="chip">SQL</span><span class="chip">MongoDB</span><span class="chip">IAM</span>
+            <span class="chip">SIEM</span><span class="chip">GDPR</span><span class="chip">Firewall/NACL hardening</span>
+            <span class="chip">Vulnerability assessment</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="exp-card">
-            <h3>Cloud Support Engineer (Networking) — Amazon Web Services</h3>
-            <p class="exp-date">Oct 2024 – Present • Dublin, Ireland</p>
-            <ul>
-                <li>On-call incident response, triage, RCA, and cross-team escalations.</li>
-                <li>Implemented 20+ CloudWatch alarms, dashboards, and automation using Python & SSM.</li>
-                <li>Resolved 80+ VPC networking issues and 50+ load balancer cases (ALB/NLB/GWLB).</li>
-                <li>Investigated Linux boot failures, systemd issues, memory/I/O performance bottlenecks.</li>
-                <li>Supported 15+ EKS clusters: pod scheduling, networking, resource constraints.</li>
-                <li>Authored 10+ runbooks and 15+ internal knowledge base articles.</li>
-            </ul>
+    <section id="experience">
+      <span class="field-label">03 / Experience</span>
+      <h2 class="section-title">Professional experience</h2>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date">Oct 2024 – Jun 2026</div>
+          <div class="tl-role">Cloud Network Monitoring &amp; Scaling Engineer</div>
+          <div class="tl-org">Amazon Web Services (AWS) · Dublin, Ireland</div>
+          <ul>
+            <li>Advised enterprise customers on cloud architecture, networking design, and migration decisions — resolving 200+ VPC routing issues and 300+ ALB/NLB/GWLB cases, improving load-balancer experience by 96%.</li>
+          </ul>
         </div>
 
-        <div class="exp-card">
-            <h3>Cybersecurity Graduate Engineer — Dublin City Council</h3>
-            <p class="exp-date">Jun 2024 – Oct 2024 • Dublin, Ireland</p>
-            <ul>
-                <li>Monitored hybrid infrastructure using SIEM tools; triaged alerts.</li>
-                <li>Performed vulnerability assessments on 50+ endpoints.</li>
-                <li>Implemented hardening controls aligned with GDPR.</li>
-                <li>Delivered security awareness training reducing phishing incidents by 20%.</li>
-            </ul>
+        <div class="tl-item">
+          <div class="tl-date">Jun 2024 – Oct 2024</div>
+          <div class="tl-role">Cybersecurity Graduate Engineer</div>
+          <div class="tl-org">Dublin City Council · Dublin, Ireland</div>
+          
         </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Sep 2021 – Mar 2022</div>
+          <div class="tl-role">Technical Support Intern</div>
+          <div class="tl-org">M. Mestry Enterprises · Mumbai, India</div>
+          <ul>
+            <li>Diagnosed Linux memory leaks, I/O latency, and storage failures using systemd logs, iostat, dmesg, and kernel metrics, cutting recurring production issues by 30%.</li>
+            <li>Automated repetitive support tasks using Python and Bash, reducing manual operational overhead by 40%.</li>
+          </ul>
+        </div>
+
+      </div>
     </section>
 
-    <section id="skills" class="section">
-        <h2>Technical Skills</h2>
-        <ul class="skills-list">
-            <li>AWS (EC2, VPC, S3, IAM, CloudWatch, RDS, EKS, Route 53)</li>
-            <li>Linux (Ubuntu, RHEL, Amazon Linux)</li>
-            <li>Networking (TCP/IP, DNS, SSL/TLS, VPC routing)</li>
-            <li>Monitoring: CloudWatch, Datadog</li>
-            <li>Containers: Docker, Kubernetes (EKS)</li>
-            <li>Scripting: Python, Bash, PowerShell</li>
-            <li>Incident Response, RCA, Runbooks</li>
-        </ul>
+    <section id="projects">
+      <span class="field-label">04 / Projects</span>
+      <h2 class="section-title">Selected projects</h2>
+
+      <div class="schematic-panel project">
+        <h3>Serverless AWS cost optimisation pipeline</h3>
+        <p>Built a serverless pipeline using Python, AWS Lambda, Cost Explorer, CloudWatch APIs, EventBridge, and API Gateway to detect idle EC2 resources and surface actionable savings recommendations.</p>
+        
+      </div>
+
+      <div class="schematic-panel project">
+        <h3>CloudWatch Agent deployment &amp; automated service-failure detection</h3>
+        <p>Deployed and configured CloudWatch Agent to stream systemd, application, and system logs, resolving fragmented Linux telemetry. Built Python Lambda automation to detect systemd failures and I/O errors, with custom metrics and alarms for early anomaly detection.</p>
+      </div>
+
+      <div class="schematic-panel project">
+        <h3>Distributed observability dashboard (Datadog + CloudWatch)</h3>
+        <p>Consolidated Datadog APM, CloudWatch metrics/logs, and Linux signals into a single view — integrating ALB logs, VPC Flow Logs, Lambda logs, and EC2 metrics via Kinesis Firehose pipelines. Built monitors for 5xx errors, packet drops, I/O spikes, GC pauses, and container OOM events.</p>
+      </div>
     </section>
 
-    <section id="projects" class="section">
-        <h2>Projects</h2>
-        <p>Coming soon — I’m adding cloud automation, monitoring dashboards, and EKS troubleshooting demos.</p>
+    <section id="certifications">
+      <span class="field-label">05 / Certifications</span>
+      <h2 class="section-title">Certifications</h2>
+      <div class="schematic-panel">
+        <div class="cert-row">
+          <span class="cert-name">AWS Certified Solutions Architect – Associate</span>
+          <span class="cert-code">AWS · SAA</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-name">AWS Certified AI Practitioner</span>
+          <span class="cert-code">AWS · AIF</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-name">Microsoft Certified: Azure AI Fundamentals</span>
+          <span class="cert-code">MS · AI-900</span>
+        </div>
+      </div>
     </section>
 
-    <section id="contact" class="section">
-        <h2>Contact</h2>
-        <p>📍 Dublin, Ireland</p>
-        <p>📧 Email: <a href="mailto:raulyash57@gmail.com">raulyash57@gmail.com</a></p>
-        <p>📱 Phone: +353 083 174 7357</p>
-        <p>🔗 LinkedIn: <a href="https://linkedin.com/in/yashraul">linkedin.com/in/yashraul</a></p>
+    <section id="education">
+      <span class="field-label">06 / Education</span>
+      <h2 class="section-title">Education</h2>
+      <div class="schematic-panel">
+        <div class="edu-row">
+          <div class="edu-degree">MSc Cybersecurity — Dublin Business School</div>
+          <div class="edu-meta">2022–2023 · Grade: 2.1 · Network security, cloud security, incident response, digital forensics, GDPR</div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-degree">BEng Computer Engineering — University of Mumbai</div>
+          <div class="edu-meta">2018–2022 · Grade: 2.1 · Operating systems, networking, algorithms, databases, distributed systems</div>
+        </div>
+      </div>
     </section>
 
-    <footer>
-        <p>© 2026 Yash Raul — Cloud Operations & SRE Portfolio</p>
-    </footer>
+    <section id="contact">
+      <span class="field-label">07 / Contact</span>
+      <h2 class="section-title">Get in touch</h2>
+      <div class="contact-table">
+        <div class="contact-row"><span class="k">EMAIL</span><span class="v"><a href="mailto:raulyash57@gmail.com">raulyash57@gmail.com</a></span></div>
+        <div class="contact-row"><span class="k">PHONE</span><span class="v">+353 083 174 7357</span></div>
+        <div class="contact-row"><span class="k">LOCATION</span><span class="v">Dublin, Ireland</span></div>
+        <div class="contact-row"><span class="k">LINKEDIN</span><span class="v"><a href="https://linkedin.com/in/yashraul/" target="_blank" rel="noopener">linkedin.com/in/yashraul</a></span></div>
+      </div>
+      <footer>© Yash Raul</footer>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('.navlink');
+  const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = '#' + entry.target.id;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(s => { if (s) observer.observe(s); });
+</script>
+
 </body>
 </html>
